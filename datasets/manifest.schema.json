@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AkbAI Model dataset manifest entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "source_url",
+    "publisher",
+    "source_revision",
+    "license_status",
+    "rights",
+    "data_class",
+    "languages",
+    "domains",
+    "status",
+    "jurisdiction",
+    "effective_from",
+    "effective_to",
+    "retrieved_at",
+    "sha256",
+    "review_role",
+    "review_reference"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "source_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license_status": {
+      "enum": [
+        "pending",
+        "verified",
+        "rejected"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "download",
+        "train",
+        "evaluation",
+        "retrieval",
+        "redistribution",
+        "derivative_release"
+      ],
+      "properties": {
+        "download": {
+          "enum": [
+            "pending",
+            "allowed",
+            "prohibited"
+          ]
+        },
+        "train": {
+          "enum": [
+            "pending",
+            "allowed",
+            "prohibited"
+          ]
+        },
+        "evaluation": {
+          "enum": [
+            "pending",
+            "allowed",
+            "prohibited"
+          ]
+        },
+        "retrieval": {
+          "enum": [
+            "pending",
+            "allowed",
+            "prohibited"
+          ]
+        },
+        "redistribution": {
+          "enum": [
+            "pending",
+            "allowed",
+            "prohibited"
+          ]
+        },
+        "derivative_release": {
+          "enum": [
+            "pending",
+            "allowed",
+            "prohibited"
+          ]
+        }
+      }
+    },
+    "data_class": {
+      "enum": [
+        "public-nonpersonal",
+        "synthetic",
+        "pending",
+        "prohibited"
+      ]
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "withdrawn"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "effective_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "retrieved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "review_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "license_status": {
+            "const": "verified"
+          },
+          "data_class": {
+            "enum": [
+              "public-nonpersonal",
+              "synthetic"
+            ]
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "review_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}
