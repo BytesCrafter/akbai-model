@@ -1,0 +1,6 @@
+#!/bin/sh
+# Optional local hook; no network, training, or release actions.
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+node scripts/check-contributor.mjs --staged

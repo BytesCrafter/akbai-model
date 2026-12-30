@@ -10,3 +10,17 @@ Start with [the roadmap](docs/roadmap.md) and choose an issue, or propose a new 
 6. An independent maintainer reviews; regulated content needs appropriate specialist review, integrations need security review, and public artifacts need release approval. Do not merge self-approved risky changes.
  
 No contribution license or artifact redistribution authorization is asserted until the maintainer reviews the applicable licenses. Contributions must be original or demonstrably authorized. Public repository does not itself grant a license to third-party text or models.
+
+## Repository operating standard
+
+See [AGENTS.md](AGENTS.md) and [GitHub lifecycle and release controls](docs/contributor-workflow.md). Use the [planned-work form](.github/ISSUE_TEMPLATE/planned-work.yml) and [pull-request template](.github/pull_request_template.md). Sensitive security reports must follow [SECURITY.md](SECURITY.md), not the public issue form.
+
+Run with Node.js 22+ and Git:
+
+```sh
+node scripts/check-contributor.mjs
+node --test scripts/check-contributor.test.mjs
+npm --prefix portal test
+```
+
+Before committing, optionally enable the repository's read-only validation hook using `git config core.hooksPath .githooks` after reviewing any existing hook path. This is a local setting and must not overwrite unrelated user hooks without approval. The hook checks staged content, not merely working-tree edits. It never fetches data or trains a model. Checks are conservative heuristics, not proof of legal rights, absence of private data, or full JSON Schema validation. Independent review remains mandatory. Never bypass hooks simply to make a check pass; fix or document the genuine blocker.
