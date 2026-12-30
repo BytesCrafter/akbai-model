@@ -1,0 +1,33 @@
+{
+  "id": "ph-nwpc-handbook-discovery",
+  "title": "NWPC handbook discovery entry",
+  "source_url": "https://nwpc.dole.gov.ph/bwc-handbook-workers-statutory-monetary-benefits/",
+  "publisher": "National Wages and Productivity Commission",
+  "source_revision": null,
+  "license_status": "pending",
+  "rights": {
+    "download": "pending",
+    "train": "pending",
+    "evaluation": "pending",
+    "retrieval": "pending",
+    "redistribution": "pending",
+    "derivative_release": "pending"
+  },
+  "data_class": "pending",
+  "languages": [
+    "en"
+  ],
+  "domains": [
+    "labor",
+    "payroll"
+  ],
+  "status": "pending",
+  "jurisdiction": "PH; exact regional scope to verify",
+  "effective_from": null,
+  "effective_to": null,
+  "retrieved_at": null,
+  "sha256": null,
+  "review_role": null,
+  "review_reference": null,
+  "notes": "Metadata-only discovery entry; does not authorize collection, training, retrieval or publication."
+}

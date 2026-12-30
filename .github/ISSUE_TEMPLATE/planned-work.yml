@@ -1,0 +1,84 @@
+name: Planned work or research defect
+description: Scope an AkbAI Model change using repository standards
+title: "Concise objective"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. Do not post real customer or employee data, private source text, credentials or vulnerability details."
+  - type: input
+    id: reporter
+    attributes:
+      label: Reported by
+      description: GitHub handle or public-safe reporter label
+    validations:
+      required: true
+  - type: input
+    id: reported-date
+    attributes:
+      label: Date reported and affected model / repository revision
+      description: Date plus exact commit or model revision; use proposed / not yet measured where applicable
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Issue type
+      options:
+        - Feature
+        - Enhancement
+        - Bug
+        - Refactor
+        - Compliance
+        - Research
+        - Documentation
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Problem, intended audience, current behavior and impact
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce and actual behavior
+      description: Required for defects; use synthetic fixtures and redacted logs
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution, risk and dependencies
+      description: Rights, privacy, source currency, versions, hardware and related issues/PRs as applicable
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Testable acceptance criteria
+      description: Exact evidence expected, including failed/skipped checks and reviewers
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public contribution boundary
+      options:
+        - label: No private data, credentials, restricted source material or model binaries are included.
+          required: true
