@@ -1,5 +1,9 @@
 # Developer guide: baseline, adaptation, evaluation and export
 
+## First milestone and footprint
+
+Start with Phase 1 Philippine ERP compliance, not an all-laws training run. Use [dataset preparation and source gates](phase1-compliance-dataset.md). Benchmark candidates in ascending size (Qwen3-0.6B, 1.7B, then 4B only if smaller candidates fail), verify exact artifact size and quality against same held-out tests; ~1–2 GB quantized weight preference, 4 GB ceiling, 8 GB exceptional contingency are decimal disk budgets, **not** VRAM guarantees. Inference memory includes weights, working buffers, context/KV cache, concurrent sessions, runtime and retrieval overhead; adapter training requires further activation/optimizer memory. Measure CPU-only and supported GPU paths before training spend. No training carried out.
+
 ## Learning path
 - Pretraining from scratch learns general language from huge corpora and is out of scope. Continued pretraining (CPT) is further next-token adaptation on licensed domain prose; it can degrade general capability and is optional only if a controlled ablation proves benefit.
 - Supervised fine-tuning (SFT) teaches prompt-to-answer/tool behavior from reviewed examples. LoRA trains small adapter matrices rather than all weights. QLoRA uses a quantized frozen base with adapters to lower memory demand. Retrieval supplies current facts; fine-tuning does not make legal answers current or guarantee deletion of training facts.
@@ -31,4 +35,4 @@ Use local authenticated gateway in production, never expose raw server or traini
 | Shared or rented GPU | For larger training experiments only after dataset approval, isolated storage and cost/run limit; no tenant data uploads. |
 
 ## References
-[Qwen candidate model card](https://huggingface.co/Qwen/Qwen3-1.7B), [TRL SFTTrainer](https://huggingface.co/docs/trl/en/sft_trainer), [PEFT](https://huggingface.co/docs/peft/), [Unsloth requirements](https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements), [llama.cpp build guide](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md). Verify at setup time, pin exact versions and revisions. Alternate backends require their own smoke tests.
+[Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B), [TRL SFTTrainer](https://huggingface.co/docs/trl/en/sft_trainer), [PEFT](https://huggingface.co/docs/peft/), [Unsloth requirements](https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements), [llama.cpp build guide](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md). Verify at setup time, pin exact versions and revisions. Alternate backends require their own smoke tests.

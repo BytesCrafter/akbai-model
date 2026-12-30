@@ -2,6 +2,10 @@
 
 Public GitHub means public forever. Do not submit real tenant records, employee records, salaries, IDs, medical or disciplinary content, proprietary source code, secrets, authentication tokens, internal logs, or production conversations. Do not anonymize by merely replacing names: combinations, free text and rare events can identify people. For weights and public eval use only genuinely synthetic examples, public material with verified reuse rights, or explicitly authorized nonpersonal contributions. Tenant data stays authenticated and scoped at inference time; no training on it, even if pseudonymized.
 
+## Scope and authority
+
+Use the [Phase 1 compliance intake checklist](phase1-compliance-dataset.md). Prioritize dated applicable Philippine statutes, IRRs, binding rulings reviewed for applicability, agency circulars, wage orders and local ordinances; distinguish official procedure guidance from binding rules. Store original issuance/effective date, supersession, jurisdiction/category and cited section in versioned source inventory alongside exact manifest. Philippine IP Code RA 8293 sections 175–176 distinguish official legal texts and government works from third-party content; consult current law and rights reviewer before profit-related use or redistribution. Government publication alone is not a blanket license. Record intended-use rights and pending status, never ingest account portals or completed real records.
+
 ## Intake and quality gate
 1. Propose a manifest entry: source and publisher, immutable version or hash, title, license/terms/authority, intended use (research/train/eval/retrieval/redistribution), region/effective dates, language, personal data risk, approver roles and review status. A Hugging Face listing is not proof of publisher authority, license or data quality.
 2. Reviewer checks original source and rights separately for downloading, training, redistribution and public derivative release; government publication is not blanket reuse permission. Ask copyright/legal reviewer if uncertain. Mark pending as blocked. Do not automatically ingest from community datasets.

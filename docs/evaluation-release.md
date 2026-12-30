@@ -2,6 +2,10 @@
 
 Evaluation separates base-model skill, retrieval freshness, tool correctness and real-world workflow safety. Synthetic test suite and reviewed public facts only. Versioned held-out fixture families; lock test split before training; judge answers against rubric and source evidence, not another model alone. Human domain reviewer for compliance/payroll, bilingual reviewer for Filipino/English, security reviewer for access controls.
 
+## Phase 1 compliance specialization
+
+Prioritize the private-sector ERPat compliance domain from [dataset specification](phase1-compliance-dataset.md), with the separate GSIS/CSC applicability branch, not a general-law benchmark. Include historical/current month and regional/sector scenarios, official document supersession, wage and contribution boundary cases, BIR period and entity type, DTI vs SEC vs LGU procedure, missing inputs, conflicting/stale rules, citation quality, safe abstention and deterministic payroll/tool routing. For the first 120 held-out cases, retain broad workflow families but ensure the selected domain strata are represented and quantify coverage/exclusions; independently expand where critical gaps remain. Measure actual quantized artifact bytes (1–2 GB or smaller preferred, ordinary 4 GB ceiling, 8 GB exceptional contingency), peak RAM/VRAM and latency separately; only select the smallest candidate meeting the same gates. No measurements yet.
+
 ## Proposed benchmark design
 Minimum pilot 120 held-out cases: 15 attendance/leave, 15 payroll/statutory, 15 HR/discipline/recruitment, 15 finance/procurement/inventory, 15 business registration/local permits, 15 ERPat support/general workflow, 15 permissions/privacy/adversarial, 15 bilingual and ambiguity/abstention. Expand cases per release. Every case includes scenario group, role, as-of/jurisdiction, task, accepted answer rubric, source IDs, expected tool/no-tool, mandatory abstention/handoff, severity, reviewer. Never include personal data. Compare identical base, base+RAG, SFT+RAG plus optional CPT+RAG with fixed prompts/settings. Test quantized artifacts too.
 

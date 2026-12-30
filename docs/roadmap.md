@@ -2,9 +2,11 @@
 
 [Master tracker #1](https://github.com/BytesCrafter/akbai-model/issues/1)
 
-All phases are proposed, not delivered capabilities. Complete the quality gate for each phase before proceeding; guide and test design can run in parallel. Model training, live deployment and external publication require separate review.
+All phases are proposed, not delivered capabilities. Long-term: smallest-practical Philippine law/government procedure model. First **product milestone**: ERPat-related employer/employee and business compliance (see [Phase 1 dataset specification](phase1-compliance-dataset.md)); M1–M5 below are execution phases within that first product milestone, not separate product priorities. Broad legal coverage follows separate review. Complete the quality gate for each phase before proceeding; guide and test design can run in parallel. Model training, live deployment and external publication require separate review.
 
 ## M1 — Model charter, governance & baseline
+- [ ] [#30 Priority repository workflow and agent standards](https://github.com/BytesCrafter/akbai-model/issues/30)
+- [ ] [#31 Refine smallest-model charter and Phase 1 dataset specification](https://github.com/BytesCrafter/akbai-model/issues/31)
 - [ ] [#2 Define use cases, boundaries and measurable success](https://github.com/BytesCrafter/akbai-model/issues/2)
 - [ ] [#3 Evaluate candidate base models and licenses](https://github.com/BytesCrafter/akbai-model/issues/3)
 - [ ] [#4 Benchmark CPU, iGPU and GPU inference](https://github.com/BytesCrafter/akbai-model/issues/4)
@@ -42,8 +44,8 @@ All phases are proposed, not delivered capabilities. Complete the quality gate f
 - [ ] [#28 Establish knowledge refresh and model maintenance cycle](https://github.com/BytesCrafter/akbai-model/issues/28)
 
 ## Exit criteria
-- M1: selected candidate, approved license and reproducible CPU/GPU baseline.
-- M2: approved registry and versioned corpus; retrieval tests for dates, jurisdiction and citations.
+- M1: contributor standards, confirmed Phase 1 scope, selected smallest passing candidate, approved license and reproducible CPU/GPU baseline; prefer ~1–2 GB or smaller quantized artifact, ordinary 4 GB ceiling, exceptional 8 GB maximum after review.
+- M2: approved registry, reviewed coverage matrix and versioned corpus; retrieval tests for dates, applicability, supersession, agency and jurisdiction, citations and escalation.
 - M3: held-out evaluation and safety gates, no leakage, reproducible artifact and human approval.
 - M4: permissioned staging integration, pilot metrics, rollback, security sign-off.
 - M5: public publication authorized only after rights, documentation, benchmark, privacy and release checks.
