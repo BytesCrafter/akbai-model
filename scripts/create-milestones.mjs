@@ -11,7 +11,8 @@ const phases = [
       3,
       4,
       5,
-      6
+      6,
+      30
     ]
   },
   {
@@ -23,7 +24,8 @@ const phases = [
       10,
       11,
       12,
-      13
+      13,
+      31
     ]
   },
   {
@@ -62,6 +64,7 @@ const apply = args.includes("--apply");
 if (args.some(x => x !== "--apply" && !/^--pr=[1-9]\d*$/.test(x))) throw new Error("Usage: node scripts/create-milestones.mjs [--apply] [--pr=NUMBER]");
 const pr = args.find(x => x.startsWith("--pr="));
 const prNum = pr ? Number(pr.split("=")[1]) : null;
+if (prNum !== null && prNum !== 29) throw new Error("Unexpected documentation pull request #"+prNum);
 if (!apply) {
   console.log(JSON.stringify({repo,mode:"dry-run (no network or writes)",phases,documentationPR:prNum},null,2));
   process.exit(0);
@@ -82,14 +85,17 @@ for (const p of phases) {
  for (const n of p.issue_numbers) {
   const issue=gh("repos/"+repo+"/issues/"+n);
   const phase=p.title.slice(0,2);
-  if (issue.pull_request || (n===1 ? !issue.title.startsWith("AkbAI Model — master implementation roadmap") : !issue.title.startsWith("["+phase+"] "))) throw new Error("Unexpected issue #"+n);
+  const title = issue.title;
+  const legacyTitles = {30:"Establish repository agent instructions and GitHub workflow standards",31:"Refine compact-model charter and Phase 1 Philippine ERP compliance dataset"};
+  const matchesTitle = n===1 ? title.startsWith("AkbAI Model — master implementation roadmap") : n===30 || n===31 ? title.startsWith("["+phase+"] ") || title === legacyTitles[n] || new RegExp("^AKBAI(?: MODEL)? #"+n+":").test(title) : title.startsWith("["+phase+"] ");
+  if (issue.number!==n || issue.pull_request || !matchesTitle) throw new Error("Unexpected issue #"+n);
   if (issue.milestone && issue.milestone.number !== endpoints.get(p.title)?.number) throw new Error("Conflicting milestone on #"+n);
   tasks.push({n,p,issue});
  }
 }
 if(prNum) {
  const issue=gh("repos/"+repo+"/issues/"+prNum);
- if(!issue.pull_request || !issue.title.startsWith("Initialize AkbAI Model")) throw new Error("Unexpected documentation pull request #"+prNum);
+ if(issue.number!==29 || !issue.pull_request || !(issue.title.startsWith("Initialize AkbAI Model") || /^AKBAI(?: MODEL)? #31:/.test(issue.title))) throw new Error("Unexpected documentation pull request #"+prNum);
  const p=phases[0]; if(issue.milestone && issue.milestone.number!==endpoints.get(p.title)?.number) throw new Error("Conflicting milestone on PR");
  tasks.push({n:prNum,p,issue});
 }
